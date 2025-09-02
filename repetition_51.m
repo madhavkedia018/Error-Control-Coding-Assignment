@@ -1,30 +1,8 @@
-% BPSK BER Performance: Uncoded vs (3,1) Repetition Code
-% SNR range from 0 dB to 10 dB
-clear all;
-close all;
-clc;
-
-% Define SNR range in dB
-SNR_dB = 0:2:10;
-
-% Convert SNR from dB to linear scale
+SNR_dB = 0:0.1:10;
 SNR_linear = 10.^(SNR_dB/10);
 
-% Calculate BER for uncoded BPSK
-% BER = Q(sqrt(2*SNR))
-% Q-function implementation: Q(x) = 0.5 * erfc(x/sqrt(2))
 BER_uncoded = 0.5 * erfc(sqrt(SNR_linear));
 
-% Calculate BER for (3,1) repetition code - Power Scaled
-% For repetition code, we need to consider the probability of 2 or 3 errors
-% out of 3 transmitted bits (majority decoding)
-% P_error = 3*p^2*(1-p) + p^3, where p is the bit error probability
-%p = BER_uncoded; % Bit error probability for each coded bit
-
-
-% Calculate BER for (3,1) repetition code - Amplitude Scaled
-% Each bit has 1/3 the power, so SNR per bit is SNR/3
-% BER = Q(sqrt(2*SNR/3))
 BER_coded_amplitude = 0.5 * erfc(sqrt(SNR_linear/5));
 
 p = BER_coded_amplitude;
@@ -49,8 +27,8 @@ ylim([1e-6 1]);
 % Display some key values
 fprintf('BER at SNR = 6 dB:\n');
 fprintf('Uncoded BPSK: %.2e\n', interp1(SNR_dB, BER_uncoded, 6));
-fprintf('(3,1) Repetition Code - Power Scaled: %.2e\n', interp1(SNR_dB, BER_coded_power, 6));
-fprintf('(3,1) Repetition Code - Amplitude Scaled: %.2e\n', interp1(SNR_dB, BER_coded_amplitude, 6));
+fprintf('(5,1) Repetition Code - Power Scaled: %.2e\n', interp1(SNR_dB, BER_coded_power, 6));
+fprintf('(5,1) Repetition Code - Amplitude Scaled: %.2e\n', interp1(SNR_dB, BER_coded_amplitude, 6));
 
 % Calculate coding gains at BER = 1e-3 (if achievable in the SNR range)
 try
