@@ -57,7 +57,7 @@ end
 
 % Simulation parameters
 SNR_dB = 0:1:10;  % SNR range in dB
-num_bits = 10^6;  % Total information bits
+num_bits = 10^7;  % Total information bits
 num_blocks = num_bits / 4;  % Number of 4-bit blocks
 
 % Initialize results
