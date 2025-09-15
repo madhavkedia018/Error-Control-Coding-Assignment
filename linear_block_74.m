@@ -1,14 +1,10 @@
-clear all;
-close all;
-clc;
-
-% Generator matrix G (4,7) - From your handwritten notes in systematic form [I4 | P]
+% Generator matrix G (4,7) 
 G = [1 0 0 0 1 1 0;
      0 1 0 0 1 0 1;
      0 0 1 0 0 1 1;
      0 0 0 1 1 1 1];
 
-% Parity check matrix H (3,7) - Corresponding H matrix [P^T | I3]
+% Parity check matrix H (3,7) 
 H = [1 1 0 1 1 0 0;
      1 0 1 1 0 1 0;
      0 1 1 1 0 0 1];
@@ -57,7 +53,7 @@ end
 
 % Simulation parameters
 SNR_dB = 0:1:10;  % SNR range in dB
-num_bits = 10^7;  % Total information bits
+num_bits = 10^8;  % Total information bits
 num_blocks = num_bits / 4;  % Number of 4-bit blocks
 
 % Initialize results
@@ -200,18 +196,3 @@ for i = 1:length(SNR_dB)
         BER_coded_power_sim(i), theory_power, theory_amplitude);
 end
 
-% Calculate coding gains
-fprintf('\n=== CODING GAINS ===\n');
-target_ber = 1e-3;
-try
-    snr_uncoded = interp1(BER_uncoded_sim, SNR_dB, target_ber, 'linear', 'extrap');
-    snr_power = interp1(BER_coded_power_sim, SNR_dB, target_ber, 'linear', 'extrap');
-    gain_power = snr_uncoded - snr_power;
-    fprintf('Coding Gain (Power Scaled) at BER = %.0e: %.2f dB\n', target_ber, gain_power);
-catch
-    fprintf('Could not calculate coding gain for power scaled at BER = %.0e\n', target_ber);
-end
-
-fprintf('\nSimulation completed successfully!\n');
-fprintf('Total information bits processed: %d\n', num_bits);
-fprintf('Change num_bits to 10^7 for full simulation\n');
