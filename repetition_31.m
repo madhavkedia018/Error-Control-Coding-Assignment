@@ -1,9 +1,5 @@
-clear all;
-close all;
-clc;
-
 % System Parameters (matching your diagram)
-N_bits = 10^7;          % Number of data bits (as specified)
+N_bits = 10^8;          % Number of data bits (as specified)
 SNR_dB = 0:1:10;        % SNR range in dB 
 Eb_N0_dB = SNR_dB;      % Eb/N0 in dB
 Eb_N0_linear = 10.^(Eb_N0_dB/10);
@@ -138,27 +134,7 @@ ylim([1e-9 1]);
 text(2, 1e-1, sprintf('Data bits: %d\nCode rate: 1/3\nDecoder: Majority voting', N_bits), ...
      'FontSize', 10, 'BackgroundColor', 'white', 'EdgeColor', 'black');
 
-%% CODING GAIN ANALYSIS
-fprintf('CODING GAIN ANALYSIS:\n');
-fprintf('====================\n');
 
-% Calculate coding gain at BER = 10^-3
-target_BER = 1e-3;
-try
-    % Interpolate to find required Eb/N0 for target BER
-    EbN0_uncoded = interp1(BER_uncoded_theory, Eb_N0_dB, target_BER, 'linear');
-    EbN0_coded = interp1(BER_coded_theory, Eb_N0_dB, target_BER, 'linear');
-    
-    if ~isnan(EbN0_uncoded) && ~isnan(EbN0_coded)
-        coding_gain = EbN0_uncoded - EbN0_coded;
-        fprintf('At BER = %.0e:\n', target_BER);
-        fprintf('  Uncoded BPSK requires: %.2f dB\n', EbN0_uncoded);
-        fprintf('  (3,1) Rep. Code requires: %.2f dB\n', EbN0_coded);
-        fprintf('  Coding Gain: %.2f dB\n\n', coding_gain);
-    end
-catch
-    fprintf('Coding gain calculation failed - BER values may be out of range\n\n');
-end
 
 %% VERIFICATION OF THEORETICAL FORMULAS
 fprintf('THEORETICAL FORMULA VERIFICATION:\n');
